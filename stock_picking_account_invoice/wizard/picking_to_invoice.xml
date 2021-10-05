@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="picking_account_invoice_form_view" model="ir.ui.view" >
+        <field name="name">picking.account.invoice.form</field>
+        <field name="model">picking.account.invoice</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="picking_id" invisible="1"/>
+                    <field name="partner_id"/>
+                    <field name="partner_invoice_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <group>
+                    <field name="date"/>
+                    <field name="currency_id" groups="base.group_multi_currency"/>
+                    <field name="type" readonly="0"/>
+                    <field name="journal_id"/>
+                </group>
+                <field name="picking_lines">
+                    <tree editable="top" create="0" string="Picking Lines">
+                        <field name="picking_invoice_id" invisible="1"/>
+                        <field name="sequence" widget="handle"/>
+                        <field name="product_image" widget="image"/>
+                        <field name="categ_id" readonly="1"/>
+                        <field name="name"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="uom_id" readonly="1"/>
+                        <field name="quantity"/>
+                        <field name="price_unit"/>
+                        <field name="origin"/>
+                        <field name="tax_id" widget="many2many_tags"/>
+                        <field name="move_id" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_supplier_invoice" type="object"
+                        string="Create Vendor Bill" class="oe_highlight" attrs="{'invisible': [('type', 'in', ['in_invoice', 'in_refund'])]}"/>
+                    <button name="action_account_invoice" type="object"
+                        string="Create Invoice" class="oe_highlight" attrs="{'invisible': [('type', 'in', ['out_invoice', 'out_refund'])]}"/>
+                    <button name="cancel" string="Cancel" class="oe_link"
+                        special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <act_window name="Create invoice from picking" id="account_invoice_picking_action"
+                res_model="picking.account.invoice"
+                src_model="stock.picking"
+                key2="client_action_multi"
+                view_mode="form"
+                target="new"/>
+</odoo>

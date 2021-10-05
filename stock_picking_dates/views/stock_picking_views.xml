@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_dates_form" model="ir.ui.view">
+        <field name="name">stock.picking.dates.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <field name="scheduled_date" position="before">
+                <field name="date_done" attrs="{'readonly': [('id', '=', False)], 'invisible': [('state', '!=', 'done')]}"/>
+            </field>
+            <field name="scheduled_date" position="attributes">
+                <attribute name="attrs">{'readonly': [('id', '=', False)], 'required': [('id', '!=', False)], 'invisible': [('state', '=', 'done')]}</attribute>
+            </field>
+            <xpath expr="//page[@name='extra']/group/group" position="inside">
+                <field name="date_done" attrs="{'readonly': [('id', '=', False)], 'invisible': [('state', '=', 'done')]}"/>
+                <field name="scheduled_date" attrs="{'readonly': [('id', '=', False)], 'required': [('id', '!=', False)], 'invisible': [('state', '!=', 'done')]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

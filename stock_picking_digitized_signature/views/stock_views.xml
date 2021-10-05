@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<odoo>
+
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='entire_package_detail_ids']" position="after">
+                <div class="oe_clear"/>
+                <label for="customer_signature" class="oe_edit_only" attrs="{'invisible': [('show_operations', '=', False), ('picking_type_code', 'not in', ['internal', 'outgoing'])]}"/>
+                <field name="customer_signature" widget="signature" attrs="{'invisible': [('show_operations', '=', False), ('picking_type_code', 'not in', ['internal', 'outgoing'])]}"/>
+            </xpath>
+            <xpath expr="//field[@name='entire_package_ids']" position="after">
+                <div class="oe_clear"/>
+                <label for="customer_signature" class="oe_edit_only" attrs="{'invisible': [('show_operations', '=', True), ('picking_type_code', 'not in', ['internal', 'outgoing'])]}"/>
+                <field name="customer_signature" widget="signature" attrs="{'invisible': [('show_operations', '=', True), ('picking_type_code', 'not in', ['internal', 'outgoing'])]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

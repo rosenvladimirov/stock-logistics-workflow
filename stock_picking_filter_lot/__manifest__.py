@@ -15,7 +15,8 @@
     "application": False,
     "installable": True,
     "depends": [
-        "stock"
+        "stock",
+        "stock_move_company_search",
     ],
     "data": [
         "views/stock_move_line_view.xml",

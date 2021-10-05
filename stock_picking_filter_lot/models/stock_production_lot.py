@@ -3,6 +3,9 @@
 
 from odoo import models, fields, api
 
+import logging
+_logger = logging.getLogger(__name__)
+
 
 class StockProductionLot(models.Model):
     _inherit = 'stock.production.lot'
@@ -14,4 +17,11 @@ class StockProductionLot(models.Model):
     @api.depends('quant_ids', 'quant_ids.location_id')
     def _compute_location_ids(self):
         for lot in self:
-            lot.location_ids = lot.mapped('quant_ids.location_id')
+            _logger.info("FILTER %s" % self._context)
+            if self._context.get('picking_type_code') == 'incoming' and self._context.get('picking_location_id'):
+                location_id = self.env['stock.location'].browse(self._context['picking_location_id'])
+                lot.location_ids = lot.with_context(dict(self._context, company_test=True)).mapped('quant_ids.location_id')
+                if location_id:
+                    lot.location_ids |= location_id
+            else:
+                lot.location_ids = lot.mapped('quant_ids.location_id')
