@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_lines']/tree" position="inside">
+                <button name="%(act_open_wizard_stock_picking_series)d"
+                        type="action"
+                        string="Add series on line"
+                        icon="fa-battery-half"
+                        context="{'default_product_id': product_id, 'default_picking_id': parent.id, 'default_stock_move_id': id}"
+                        />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <record id="stock_picking_series_form_view" model="ir.ui.view">
+      <field name="name">stock.picking.series.view</field>
+      <field name="model">stock.picking.series</field>
+      <field name="arch" type="xml">
+          <form string="Add series in stock move line">
+<!--              <field name="_barcode_scanned" widget="barcode_handler"/>-->
+              <group>
+                  <field name="stock_move_id" invisible="1"/>
+                  <field name="picking_id" readonly="1"/>
+                  <field name="package_id"/>
+<!--                  <field name="import_production_name" options="{'barcode_events': True}" widget="field_float_scannable"/>-->
+              </group>
+              <group>
+                  <field name="product_id"/>
+                  <field name="range_start"/>
+                  <field name="bulk"/>
+                  <field name="range_stop"/>
+              </group>
+              <field name="lot_ids" nolablel="1"/>
+              <footer>
+                  <button name="generate_series" string="Load series" type="object" class="oe_highlight"/>
+                  <button special="cancel" string="Cancel" class="oe_link"/>
+              </footer>
+          </form>
+      </field>
+  </record>
+
+  <record id="act_open_wizard_stock_picking_series" model="ir.actions.act_window">
+      <field name="name">Add series in stock move line</field>
+      <field name="res_model">stock.picking.series</field>
+      <field name="view_type">form</field>
+      <field name="view_mode">form</field>
+      <field name="view_id" ref="stock_picking_series_form_view"/>
+      <field name="target">new</field>
+  </record>
+
+</odoo>
