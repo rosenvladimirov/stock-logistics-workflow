@@ -25,7 +25,9 @@ class StockMove(models.Model):
 
     @api.model
     def create(self, vals):
-        if 'raw_material_production_id' in vals and 'picking_id' not in vals:
+        if 'state' in vals and vals['state'] == 'done' \
+                and 'raw_material_production_id' in vals \
+                and 'picking_id' not in vals:
             production_id = self.env['mrp.production'].browse(vals['raw_material_production_id'])
             location_dest_id = self.env['stock.location'].browse(vals['location_dest_id'])
             warehouse_id = location_dest_id.get_warehouse()
@@ -35,7 +37,9 @@ class StockMove(models.Model):
             else:
                 picking_vals = self._get_new_picking_values_backport(picking_type_id, vals=vals)
                 vals['picking_id'] = (0, False, picking_vals)
-        if 'production_id' in vals and 'picking_id' not in vals:
+        if 'state' in vals and vals['state'] == 'done' \
+                and 'production_id' in vals \
+                and 'picking_id' not in vals:
             production_id = self.env['mrp.production'].browse(vals['production_id'])
             location_dest_id = self.env['stock.location'].browse(vals['location_dest_id'])
             warehouse_id = location_dest_id.get_warehouse()
@@ -60,7 +64,9 @@ class StockMove(models.Model):
     def write(self, vals):
         res = super(StockMove, self).write(vals)
         for record in self:
-            if 'raw_material_production_id' in vals and not record.picking_id:
+            if 'state' in vals and vals['state'] == 'done' \
+                    and 'raw_material_production_id' in vals \
+                    and not record.picking_id:
                 production_id = self.env['mrp.production'].browse(vals['raw_material_production_id'])
                 if 'location_dest_id' in vals:
                     location_dest_id = self.env['stock.location'].browse(vals['location_dest_id'])
@@ -73,7 +79,8 @@ class StockMove(models.Model):
                 else:
                     picking_vals = record._get_new_picking_values_backport(picking_type_id)
                     record.picking_id = (0, False, picking_vals)
-            if 'production_id' in vals \
+            if 'state' in vals and vals['state'] == 'done' \
+                    and 'production_id' in vals \
                     and not record.picking_id \
                     and record.production_id.product_id.id == record.product_id.id:
                 production_id = self.env['mrp.production'].browse(vals['production_id'])

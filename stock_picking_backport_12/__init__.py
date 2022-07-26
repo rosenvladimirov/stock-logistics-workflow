@@ -8,10 +8,12 @@ from odoo.api import Environment, SUPERUSER_ID
 
 def post_init_hook(cr, registry):
     env = Environment(cr, SUPERUSER_ID, {})
-    stock_move_ids = env['stock.move'].search(['|',
-                                        ('raw_material_production_id', '!=', False),
-                                        ('production_id', '!=', False),
-                                        ])
+    stock_move_ids = env['stock.move'].search([
+        ('state', '=', 'done'),
+        '|',
+        ('raw_material_production_id', '!=', False),
+        ('production_id', '!=', False),
+    ])
     for stock_id in stock_move_ids:
         if stock_id.raw_material_production_id:
             warehouse_id = stock_id.location_dest_id.get_warehouse()
