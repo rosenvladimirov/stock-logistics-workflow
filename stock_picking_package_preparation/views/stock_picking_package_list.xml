@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_packing_list_tree" model="ir.ui.view">
+        <field name="name">stock.picking.packing.list.tree</field>
+        <field name="model">stock.picking.packing.list</field>
+        <field name="arch" type="xml">
+            <tree string="Packing List">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="delivery_type"/>
+                <field name="carrier_id"/>
+                <field name="number_of_packages"/>
+                <field name="shipping_weight"/>
+            </tree>
+        </field>
+    </record>
+    <record id="stock_picking_packing_list_form" model="ir.ui.view">
+        <field name="name">stock.picking.packing.list.form</field>
+        <field name="model">stock.picking.packing.list</field>
+        <field name="arch" type="xml">
+            <form string="Package Preparation">
+                <header>
+                    <button name="create_invoices" string="Create invoice" type="object" states="done" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-pencil-square-o"
+                            attrs="{'invisible': [('invoice_count', '=', 0)]}">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                        <button name="toggle_use_product_properties" type="object" icon="fa-bars" class="oe_read_only">
+                            <field name="use_product_properties"/>
+                        </button>
+                        <button name="%(stock_picking_report_product.action_stock_picking_report_variants)d"
+                                type="action"
+                                string="Report by Variants"
+                                class="oe_stat_button"
+                                icon="fa-sticky-note-o"
+                                context="{'order_id': active_id, 'model': 'stock.picking.packing.list'}"
+                                states="done"
+                                attrs='{"invisible": [("picking_type_code", "=", "outgoing")]}'
+                        />
+                    </div>
+                    <h1>
+                        <field name="name" class="oe_inline" attrs="{'invisible': [('name','=','/')]}" readonly="1"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="date"/>
+                            <field name="date_done" attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                            <field name="scheduled_date" attrs="{'invisible': [('state', '=', 'done')]}"/>
+                            <field name="carrier_id"/>
+                            <field name="delivery_type"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="volume"/>
+                            <field name="weight"/>
+                            <field name="weight_uom_id"/>
+                            <field name="weight_bulk"/>
+                            <field name="shipping_weight"/>
+                            <field name="picking_type_code" invisible="1"/>
+                            <field name="has_sets" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Packages">
+                            <field name="package_preparation_ids">
+                                <tree editable="top">
+                                    <field name="package_list_id" invisible="1"/>
+                                    <field name="package_prepare_id" domain="[('partner_id', '=', parent.partner_id), ('company_id', '=', parent.company_id)]"/>
+                                    <field name="state"/>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="partner_id"/>
+                                    <field name="package_id"/>
+                                </tree>
+                                <form string="Package Preparation">
+                                    <header>
+                                        <field name="state" widget="statusbar"/>
+                                    </header>
+                                    <sheet>
+                                        <group>
+                                            <field name="package_prepare_id"/>
+                                            <field name="package_id"/>
+                                        </group>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="date"/>
+                                            <field name="date_done"/>
+                                            <field name="partner_id"/>
+                                        </group>
+                                        <group colspan="2">
+                                            <field name="picking_ids" nolabel="1"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Stock move lines">
+                            <field name="move_line_ids">
+                                <tree>
+                                    <field name="package_id" groups="stock.group_tracking_lot"/>
+                                    <field name="product_id"/>
+                                    <field name="product_uom_id" groups="product.group_uom"/>
+                                    <field name="picking_id" invisible="1"/>
+                                    <field name="owner_id" groups="stock.group_tracking_owner"/>
+                                    <field name="product_qty"/>
+                                    <field name="qty_done"/>
+                                    <field name="location_id"/>
+                                    <field name="location_dest_id"/>
+                                    <field name="result_package_id" groups="stock.group_tracking_lot"/>
+                                </tree>
+                            </field>>
+                        </page>
+                        <page name="pset" string="Product sets" attrs="{'invisible': [('has_sets', '=', False)]}">
+                            <field name="sets_line"/>
+                        </page>
+                        <page name="print_properties" string="Properties for Print" groups="report_theming.group_properties_print">
+                            <group>
+                                <group></group>
+                                <group>
+                                    <field name="invoice_sub_type" options="{'no_create_edit': True}" context="{'default_field_name': 'invoice_sub_type'}"/>
+                                </group>
+                            </group>
+                            <separator name="staticproperties" string="Defaults" groups="report_theming.group_properties_print"/>
+                            <div>
+                                <button name="%(product_properties.act_product_properties_set_all)d"
+                                    string="Select Properties" type="action"
+                                    context="{'active_id': active_id, 'obj_name': 'stock.picking.packing.list'}"
+                                    class="btn-primary"/>
+                            </div>
+                            <field name="print_properties" colspan="4" groups="report_theming.group_properties_print">
+                                <form string="Properties for print">
+                                    <group>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="static_field"/>
+                                            <field name="print"/>
+                                        </group>
+                                    </group>
+                                </form>
+                                <tree editable="bottom" string="Properties for print">
+                                    <field name="name"/>
+                                    <field name="static_field"/>
+                                    <field name="print"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Pickings" invisible="1">
+                            <field name="picking_ids"/>
+                        </page>
+                        <page string="Intrastat information" attrs="{'invisible': [('intrastat_ids', '=', [])]}">
+                            <field name="intrastat_ids">
+                                <tree create="0">
+                                    <field name="hs_code_id"/>
+                                    <field name="weight"/>
+                                    <field name="gross_weight"/>
+                                    <field name="hs_code" invisible="1"/>
+                                    <field name="package_list_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Note" name="note">
+                            <field name="note" string="Note" placeholder="Add an internal note that will be printed on the Packing list Operations sheet"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_stock_picking_package_list" model="ir.actions.act_window">
+        <field name="name">Package list</field>
+        <field name="res_model">stock.picking.packing.list</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to prepare a new package list.
+            </p>
+        </field>
+    </record>
+    <menuitem
+        action="action_stock_picking_package_list"
+        id="menu_stock_picking_package_list"
+        parent="stock_picking_package_preparation.menu_stock_picking_package_preparation_main" sequence="2"/>
+</odoo>

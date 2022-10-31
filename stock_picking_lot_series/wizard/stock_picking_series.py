@@ -46,7 +46,7 @@ class StockPickingSeries(models.TransientModel):
             seq_id = self.env['ir.sequence'].search([('code', '=', 'stock.lot.serial'),
                                                      ('company_id', 'in', [force_company, False])],
                                                     order='company_id', limit=1)
-            for item in range(int(self.range_start), int(self.range_stop)):
+            for item in range(int(self.range_start), int(self.range_stop)+1):
                 lot_name = seq_id.get_next_char(item)
                 _logger.info("%s = START %s STOP %s" % (lot_name, self.range_start, self.range_stop))
                 lot_id = self.env['stock.production.lot'].search([

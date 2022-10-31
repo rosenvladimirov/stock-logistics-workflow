@@ -74,7 +74,7 @@ class stockInventoryLine(models.Model):
         _inherit = "stock.inventory.line"
 
         #move_ids = fields.One2many('stock.move', 'inventory_line_id', string='Stock Moves')
-        move_line_ids = fields.One2many('stock.move.line', 'inventory_line_id', 'Operations')
+        move_line_ids = fields.One2many('stock.move.line', 'inventory_line_id', string='Operations')
 
         def _get_move_line_values(self, qty, location_id, location_dest_id, out):
                 return {

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_picking_package_preparation_user,stock.picking.package.preparation user,model_stock_picking_package_preparation,stock.group_stock_user,1,1,1,1
+access_stock_picking_package_preparation_manager,stock.picking.package.preparation manager,model_stock_picking_package_preparation,stock.group_stock_manager,1,1,1,1
+access_stock_picking_packing_list_user,stock.picking.packing.list user,model_stock_picking_packing_list,stock.group_stock_user,1,1,1,1
+access_stock_picking_packing_list_manager,stock.picking.packing.list manager,model_stock_picking_packing_list,stock.group_stock_manager,1,1,1,1
+access_stock_picking_packing_list_line_user,stock.picking.packing.list.line user,model_stock_picking_packing_list_line,stock.group_stock_user,1,1,1,1
+access_stock_picking_packing_list_line_manager,stock.picking.packing.list.line manager,model_stock_picking_packing_list_line,stock.group_stock_manager,1,1,1,1
+access_stock_picking_list_intrastat_user,stock.picking.list.intrastat user,model_stock_picking_list_intrastat,stock.group_stock_user,1,1,1,1
+access_stock_picking_list_intrastat_manager,stock.picking.list.intrastat manager,model_stock_picking_list_intrastat,stock.group_stock_manager,1,1,1,1

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="stock_picking_package_preparation.accepted_delivery_report_list">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-if="o.partner_id">
+                    <t t-call="l10n_bg_extend.accepted_delivery_report_document" t-lang="o.partner_id.lang"/>
+                </t>
+                <t t-else="">
+                    <t t-call="l10n_bg_extend.accepted_delivery_report_document" t-lang="o.env.user.company_id.partner_id.lang"/>
+                </t>
+            </t>
+        </t>
+    </template>
+    <report
+        string="Accepted delivery report"
+        id="accepted_delivery_report_list_report"
+        model="stock.picking.packing.list"
+        report_type="qweb-pdf"
+        name="stock_picking_package_preparation.accepted_delivery_report_list"
+        file="stock_picking_package_preparation.accepted_delivery_report_list"
+        print_report_name="'Accepted delivery report - %s - %s' % (object.partner_id.name or '', object.name)"
+    />
+    <template id="stock_picking_package_preparation.accepted_delivery_report_pset_list">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-if="'owner_id' in o._fields and o.owner_id">
+                    <t t-call="l10n_bg_sale_product_set.accepted_delivery_report_document_pset" t-lang="o.owner_id.lang"/>
+                </t>
+                <t t-elif="('owner_id' in o._fields and not o.owner_id) and not o.partner_id and o.location_dest_id.out_partner_id">
+                    <t t-call="l10n_bg_sale_product_set.accepted_delivery_report_document_pset" t-lang="o.location_dest_id.out_partner_id.lang"/>
+                </t>
+                <t t-else="">
+                    <t t-call="l10n_bg_sale_product_set.accepted_delivery_report_document_pset" t-lang="o.partner_id.lang"/>
+                </t>
+            </t>
+        </t>
+    </template>
+    <report
+        string="Accepted delivery report for Product set"
+        id="action_accepted_delivery_report_pset_list"
+        model="stock.picking.packing.list"
+        report_type="qweb-pdf"
+        name="stock_picking_package_preparation.accepted_delivery_report_pset_list"
+        file="stock_picking_package_preparation.accepted_delivery_report_pset_list"
+        print_report_name="'Аccepted delivery report PSET - %s - %s' % (object.partner_id.name or '', object.name)"
+    />
+</odoo>
